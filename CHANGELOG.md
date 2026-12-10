@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+### Changed
+- **Waste collections**: no more white-on-black for today and tomorrow;
+  all three are drawn plain.
+
 ## v0.3.0 — 2026-12-10
 
 ### Added

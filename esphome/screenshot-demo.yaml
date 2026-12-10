@@ -58,7 +58,7 @@ esphome:
             day(2, "%a") + "|" + day(2, "%d.%m") + "||Grandma's birthday\n" +
             day(4, "%a") + "|" + day(4, "%d.%m") + "|" + day(6, "%d.%m") + "|Conference");
 
-          // Waste: yellow bag tomorrow (inverted), rest in 2 days, paper in 9
+          // Waste: yellow bag tomorrow, rest in 2 days, paper in 9
           id(waste_next).publish_state(
             "rest|" + day(2, "%Y-%m-%d") + "\npaper|" + day(9, "%Y-%m-%d") +
             "\nyellow|" + day(1, "%Y-%m-%d"));
