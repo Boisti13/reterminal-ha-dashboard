@@ -181,6 +181,15 @@
     "\U000F0FC6", # lock-open-variant
   ]
 
+- file: "fonts/MaterialDesignIconsDesktop.ttf"
+  id: waste_icons
+  size: 20
+  glyphs: [
+    "\U000F0A79", # trash-can (Restmüll)
+    "\U000F1001", # newspaper-variant (Papier)
+    "\U000F044C", # recycle (Gelbe Tonne)
+  ]
+
 # Climate page: large room temperatures
 - file: "fonts/Ubuntu-Medium.ttf"
   id: font_temp
