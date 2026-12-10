@@ -2,6 +2,15 @@
 
 ## Unreleased
 
+## v0.3.0 — 2026-12-10
+
+### Added
+- **Waste collections in the header** (Overview, top left): next Restmüll,
+  Papier and Gelbe Tonne with an icon each and *Today*, *Tmrw*, the weekday
+  (within 6 days) or the date. Today and tomorrow are drawn white on black.
+  New package `packages/waste_reterminal.yaml` reads the waste calendar and
+  writes `sensor.reterminal_waste_next`.
+
 ## v0.2.2 — 2026-11-13
 
 ### Changed

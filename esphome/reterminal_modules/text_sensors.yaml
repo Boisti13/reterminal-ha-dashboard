@@ -22,6 +22,12 @@
     id: cal_allday
     entity_id: sensor.reterminal_all_day_calendar
 
+  # Next waste collections, one per line: "rest|YYYY-MM-DD", "paper|…", "yellow|…"
+  # (packages/waste_reterminal.yaml; a missing line = none in the next 5 weeks)
+  - platform: homeassistant
+    id: waste_next
+    entity_id: sensor.reterminal_waste_next
+
   # ---------------------------------------------------
   # WEATHER FORECAST TEXT SENSORS (from Home Assistant)
   # ---------------------------------------------------

@@ -1,0 +1,61 @@
+###############################################################################
+# reTerminal waste collections
+#
+# Reads the waste calendar (here calendar.stadtbildpflege_kaiserslautern,
+# all-day events titled "Restmüll", "Papier", "Gelbe Tonne") and writes the
+# next date of each kind into one sensor, one line per kind:
+#   rest|2026-12-11
+#   paper|2026-12-17
+#   yellow|2026-12-10
+# The device turns the dates into Today / Tmrw / weekday / dd.mm itself, so
+# a refresh once a day (plus midnight) is enough. A kind with no date in the
+# next 5 weeks is left out. If the calendar can't be read, the old value stays.
+#
+# Change: the calendar entity and the event titles under `variables`.
+###############################################################################
+
+template:
+  - triggers:
+      - trigger: time
+        at: "00:01:00"
+      - trigger: time
+        at: "10:15:00"   # after the waste calendar's daily fetch at 10:00
+      - trigger: homeassistant
+        event: start
+      - trigger: event
+        event_type: event_template_reloaded
+    actions:
+      - variables:
+          waste_calendar: calendar.stadtbildpflege_kaiserslautern
+          waste_titles:
+            rest: "Restmüll"
+            paper: "Papier"
+            yellow: "Gelbe Tonne"
+      - action: calendar.get_events
+        target:
+          entity_id: "{{ waste_calendar }}"
+        data:
+          start_date_time: "{{ today_at().isoformat() }}"
+          end_date_time: "{{ (today_at() + timedelta(days=35)).isoformat() }}"
+        response_variable: waste_cal
+        continue_on_error: true
+    sensor:
+      - name: "reTerminal – Waste Next"
+        unique_id: reterminal_waste_next
+        icon: mdi:trash-can
+        state: >-
+          {% set evs = (waste_cal | default({})).get(waste_calendar, {}).get('events', none) %}
+          {% if evs is none %}
+            {{ this.state | default('') }}
+          {% else %}
+            {% set ns = namespace(lines=[]) %}
+            {% for key, title in waste_titles.items() %}
+              {% set dates = evs | selectattr('summary', 'eq', title)
+                                 | map(attribute='start') | map('string')
+                                 | map('truncate', 10, true, '') | sort | list %}
+              {% if dates %}
+                {% set ns.lines = ns.lines + [key ~ '|' ~ dates[0]] %}
+              {% endif %}
+            {% endfor %}
+            {{ ns.lines | join('\n') }}
+          {% endif %}

@@ -19,7 +19,7 @@ other two pages.
 ## Highlights
 
 - **Overview at a glance**: the next appointment and the next 7 days
-  (timed and all-day events), current weather with sunrise and sunset, a
+  (timed and all-day events), the next waste collections, current weather with sunrise and sunset, a
   +2 h to +10 h forecast, 4 days ahead, the car's fuel, range and lock
   state, and an **alarm bar** with everything that needs attention
 - **One alarm list** built in Home Assistant (`sensor.reterminal_alarms`):
@@ -53,7 +53,7 @@ made-up values (see [Development](#development)).
 
 | Page | Wake with | Shows |
 |---|---|---|
-| **Overview** | timer, or the right key (KEY2) | Calendar, weather, hourly and daily forecast, car, alarm bar, "Updated HH:MM" |
+| **Overview** | timer, or the right key (KEY2) | Next waste collections (header), calendar, weather, hourly and daily forecast, car, alarm bar, "Updated HH:MM" |
 | **Climate** | left key (KEY0) | 8 room tiles, outdoor temperature, humidity and pressure trend, the reTerminal's own sensor and battery voltage |
 | **Homelab** | middle key (KEY1) | Two Proxmox hosts side by side (title of the second one: `homelab_host2_title` in `reterminal.yaml`), Pi-hole statistics |
 
@@ -105,6 +105,7 @@ in this repository; the rest are your own and need to be changed to yours.
 |---|---|---|
 | `packages/3day_weather.yaml`, `hourly_forecast.yaml` | `weather.forecast_home` | your weather entity |
 | `packages/calendar_reterminal.yaml` | a calendar entity | your calendar |
+| `packages/waste_reterminal.yaml` | a waste collection calendar (all-day events) | your calendar and its event titles |
 | `packages/reterminal_alarms.yaml` | leak sensors, DWD warnings, Proxmox, Pi-hole, CO₂, windows, car, batteries | the list you want; thresholds are `input_number`s |
 | `packages/water_leak.yaml` | leak sensors, notify services | your sensors and notify targets |
 | `esphome/reterminal_modules/sensors.yaml` | rooms, outdoor, pressure, car | your sensors |
@@ -120,6 +121,7 @@ Sensors made by the packages, all read by the device:
 | `sensor.reterminal_next_appointment` | `Thu 30.10 16:30  Dentist` (fixed positions) |
 | `sensor.reterminal_next_7d_calendar` | one line per event: day label (14 chars), time, title |
 | `sensor.reterminal_all_day_calendar` | `Sat|01.11||Title`, one per line (`none` if empty) |
+| `sensor.reterminal_waste_next` | `rest|2026-12-11`, `paper|…`, `yellow|…`, one per line |
 | `sensor.reterminal_hourly_forecast_line_{2,4,6,8,10}` | `15h  13.5°C  partlycloudy` |
 | `sensor.reterminal_forecast_day_{2..5}_{label,condition,temps}` | `Fri`, `rainy`, `7° / 11°` |
 | `sensor.reterminal_today_temp_{min,max}` | today's forecast range |
@@ -168,6 +170,7 @@ packages/                    # Home Assistant packages that make sensor.retermin
   3day_weather.yaml          # daily forecast labels, conditions, temperatures
   hourly_forecast.yaml       # hourly forecast lines
   calendar_reterminal.yaml   # next appointment, 7-day list, all-day events
+  waste_reterminal.yaml      # next Restmüll / Papier / Gelbe Tonne dates
   reterminal_alarms.yaml     # combined alarm list (CO₂ and battery thresholds as input_numbers)
   water_leak.yaml            # leak sensors → alert text and notifications
 scripts/
