@@ -54,7 +54,6 @@ lambda: |-
 
   // ---------- Waste collections (header, top left) ----------
   // "rest|2026-12-11" lines from HA. Label: Today / Tmrw / weekday (< 7 days) / dd.mm.
-  // Today and tomorrow are drawn inverted so the bin to put out stands out.
   {
     struct Bin { const char *key; const char *icon; };
     static const Bin bins[3] = {
@@ -92,13 +91,9 @@ lambda: |-
 
         int x1, y1, tw, th;
         it.get_text_bounds(0, 0, lbl, id(font_medium), TextAlign::TOP_LEFT, &x1, &y1, &tw, &th);
-        const int w = 22 + tw + 8;
-        const bool soon = diff <= 1;
-        const Color fg = soon ? COLOR_OFF : COLOR_ON;
-        if (soon) it.filled_rectangle(bx, by - 3, w, 28, COLOR_ON);
-        it.print(bx + 4, by + 1, id(waste_icons), fg, b.icon);
-        it.print(bx + 26, by + 3, id(font_medium), fg, lbl);
-        bx += w + 8;
+        it.print(bx, by + 1, id(waste_icons), COLOR_ON, b.icon);
+        it.print(bx + 22, by + 3, id(font_medium), COLOR_ON, lbl);
+        bx += 22 + tw + 16;
       }
     }
   }
